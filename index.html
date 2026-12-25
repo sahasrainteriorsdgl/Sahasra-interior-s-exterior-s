@@ -4,96 +4,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahasra Interiors | Luxury Residential & Commercial Interiors in Dindigul</title>
-  <meta name="description" content="Sahasra Interiors - Bespoke residential and commercial interior designers in Dindigul, Tamil Nadu. Specializing in reception desks, aluminum partitions, false ceilings, profile lighting, wallpapers, TV units, modular kitchens, and wardrobes." />
+  <title>Sahasra Interiors | Dindigul, Tamil Nadu</title>
+  <meta name="description" content="Bespoke residential and commercial interior designers in Dindigul, Tamil Nadu." />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Cormorant Garamond (Editorial Luxury) & Plus Jakarta Sans (Crisp Modern UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind Config -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            obsidian: '#0f0f0f',
-            charcoal: '#171717',
-            graphite: '#222222',
+            obsidian: '#0f0f11',
+            surface: '#17171a',
             gold: {
               DEFAULT: '#d4af37',
-              light: '#ebd27e',
-              dark: '#a98720',
+              light: '#ebd070',
+              dark: '#a88722'
             }
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     body {
-      background-color: #0f0f0f;
-      color: #f5f5f5;
+      background-color: #0f0f11;
+      color: #f4f4f5;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-
-    h1, h2, h3, .font-editorial {
+    h1, h2, h3, .font-serif-luxury {
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
-
-    /* Warm Gold Gradient Text */
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #f5e5ab 0%, #d4af37 50%, #a98720 100%);
+    .gold-text {
+      background: linear-gradient(135deg, #f3e2a2 0%, #d4af37 55%, #a88722 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    /* Gold Primary Button */
     .gold-btn {
-      background: linear-gradient(135deg, #d4af37 0%, #b89225 100%);
-      color: #0f0f0f;
-      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #d4af37 0%, #b89324 100%);
+      color: #0f0f11;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .gold-btn:hover {
-      background: linear-gradient(135deg, #ebd27e 0%, #d4af37 100%);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px -6px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 24px -6px rgba(212, 175, 55, 0.4);
     }
-
-    /* Glassmorphism Navbar */
-    .glass-nav {
-      background: rgba(15, 15, 15, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    .nav-blur {
+      background: rgba(15, 15, 17, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(212, 175, 55, 0.16);
     }
-
-    /* Luxury Card Hover */
-    .luxury-card {
-      background: #171717;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: all 0.35s ease;
-    }
-    .luxury-card:hover {
-      border-color: rgba(212, 175, 55, 0.45);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Custom Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: #2b2b2b;
+      background: #27272c;
       height: 6px;
       border-radius: 9999px;
       outline: none;
@@ -105,290 +81,272 @@
       height: 22px;
       border-radius: 50%;
       background: #d4af37;
-      cursor: pointer;
-      border: 3px solid #0f0f0f;
+      border: 3px solid #0f0f11;
       box-shadow: 0 0 0 2px #d4af37;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
+      cursor: pointer;
     }
     input[type="range"]::-moz-range-thumb {
       width: 22px;
       height: 22px;
       border-radius: 50%;
       background: #d4af37;
-      cursor: pointer;
-      border: 3px solid #0f0f0f;
+      border: 3px solid #0f0f11;
       box-shadow: 0 0 0 2px #d4af37;
+      cursor: pointer;
     }
-
-    /* Package Card Selected State */
-    .package-card {
-      transition: all 0.25s ease;
-    }
-    .package-card.selected {
+    .package-btn.active {
       border-color: #d4af37;
-      background: rgba(212, 175, 55, 0.08);
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3);
+      background: rgba(212, 175, 55, 0.1);
+    }
+    .filter-btn.active {
+      background-color: #d4af37;
+      color: #0f0f11;
+      border-color: #d4af37;
+      font-weight: 600;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-obsidian">
 
-  <!-- ================= STICKY GLASSMORPHISM NAVBAR ================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Brand Logo -->
-        <a href="#home" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-lg border border-gold/60 bg-charcoal flex items-center justify-center group-hover:bg-gold transition-colors duration-300">
-            <svg class="w-6 h-6 text-gold group-hover:text-obsidian transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M12 3L3 9v12h18V9l-9-6z" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M9 21V12h6v9" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div>
-            <span class="font-editorial text-2xl tracking-[0.14em] font-semibold text-white block leading-none">SAHASRA</span>
-            <span class="text-[10px] tracking-[0.34em] text-gold uppercase font-medium block mt-1">Interiors</span>
-          </div>
-        </a>
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="flex flex-col leading-none">
+        <span class="font-serif-luxury text-2xl sm:text-3xl font-bold tracking-[0.14em] text-white">SAHASRA</span>
+        <span class="text-[10px] tracking-[0.35em] text-gold uppercase mt-0.5">Interiors</span>
+      </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-normal text-neutral-300 tracking-wide">
-          <a href="#home" class="hover:text-gold transition-colors">Home</a>
-          <a href="#services" class="hover:text-gold transition-colors">Services</a>
-          <a href="#estimator" class="hover:text-gold transition-colors">Estimate</a>
-          <a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a>
-          <a href="#about" class="hover:text-gold transition-colors">About</a>
-          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
-        </nav>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-300">
+        <a href="#services" class="hover:text-gold transition-colors">Services</a>
+        <a href="#calculator" class="hover:text-gold transition-colors">Calculator</a>
+        <a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a>
+        <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+      </nav>
 
-        <!-- Header Actions -->
-        <div class="flex items-center gap-3">
-          <button id="navWhatsAppBtn" type="button" class="hidden sm:inline-flex items-center gap-2 gold-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
-            WhatsApp Us
-          </button>
-          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-white/10 text-neutral-200 hover:text-gold hover:border-gold/40">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </button>
-        </div>
+      <div class="flex items-center gap-3">
+        <button id="headerConsultBtn" type="button" class="hidden sm:inline-flex gold-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer">
+          Book Consultation
+        </button>
+        <button id="mobileToggleBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-white/15 text-zinc-200 hover:border-gold hover:text-gold cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
-      <a href="#home" class="block py-2.5 text-sm text-neutral-200 hover:text-gold border-b border-white/5">Home</a>
-      <a href="#services" class="block py-2.5 text-sm text-neutral-200 hover:text-gold border-b border-white/5">Services</a>
-      <a href="#estimator" class="block py-2.5 text-sm text-neutral-200 hover:text-gold border-b border-white/5">Quick Estimate</a>
-      <a href="#portfolio" class="block py-2.5 text-sm text-neutral-200 hover:text-gold border-b border-white/5">Portfolio</a>
-      <a href="#about" class="block py-2.5 text-sm text-neutral-200 hover:text-gold border-b border-white/5">About Us</a>
-      <a href="#contact" class="block py-2.5 text-sm text-neutral-200 hover:text-gold">Contact</a>
-      <button id="mobileWhatsAppBtn" type="button" class="mt-3 w-full text-center gold-btn py-3 rounded-full text-xs uppercase tracking-wider font-semibold">
-        Chat on WhatsApp
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" class="mobile-nav-link block py-2.5 text-sm text-zinc-200 border-b border-white/5 hover:text-gold">Services</a>
+      <a href="#calculator" class="mobile-nav-link block py-2.5 text-sm text-zinc-200 border-b border-white/5 hover:text-gold">Calculator</a>
+      <a href="#portfolio" class="mobile-nav-link block py-2.5 text-sm text-zinc-200 border-b border-white/5 hover:text-gold">Portfolio</a>
+      <a href="#contact" class="mobile-nav-link block py-2.5 text-sm text-zinc-200 hover:text-gold">Contact</a>
+      <button id="mobileConsultBtn" type="button" class="mt-2 w-full gold-btn py-3 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer">
+        Book Consultation
       </button>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-    <!-- Background Image with Dark Luxury Gradient Overlay -->
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden">
     <div class="absolute inset-0 z-0">
       <img
-        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80"
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=80"
         onerror="this.style.display='none'"
-        alt="Luxury modern dark living room interior"
-        class="w-full h-full object-cover object-center opacity-35"
+        alt="Luxury dark modern interior"
+        class="w-full h-full object-cover opacity-30"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian"></div>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
       <div class="max-w-3xl">
-        <!-- Subtle Location Pill -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] tracking-[0.25em] uppercase font-medium mb-7">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+        <span class="inline-block px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs uppercase tracking-[0.25em] mb-6">
           Dindigul &bull; Tamil Nadu
-        </div>
-
-        <!-- Editorial Headline -->
-        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[5.25rem] font-semibold text-white leading-[1.04] tracking-tight mb-7">
-          Crafting Interiors of
-          <span class="gold-gradient-text italic font-normal block sm:inline">Timeless Elegance</span>
+        </span>
+        <h1 class="font-serif-luxury text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.06] mb-6">
+          Spaces Designed for <span class="gold-text italic font-semibold">Timeless Living</span>
         </h1>
-
-        <!-- Subtitle -->
-        <p class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-10 font-light">
-          Sahasra Interiors brings refined residential and commercial interior architecture to Dindigul and across Tamil Nadu. From modular kitchens and luxury TV units to false ceilings, profile lighting, and executive office partitions.
+        <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-10">
+          Residential and commercial interior architecture crafted with precision. Modular kitchens, luxury TV units, false ceilings, profile lighting, and executive office partitions.
         </p>
-
-        <!-- Action Buttons -->
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#estimator" class="gold-btn px-8 py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold text-center inline-flex items-center justify-center gap-2">
-            Calculate Estimate
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </a>
-          <a href="#portfolio" class="px-8 py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider font-medium text-center border border-gold/45 text-white hover:bg-gold/10 transition-colors inline-flex items-center justify-center">
-            View Portfolio
+          <button id="heroQuoteBtn" type="button" class="gold-btn px-8 py-4 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider cursor-pointer">
+            Get Free Quote
+          </button>
+          <a href="#calculator" class="px-8 py-4 rounded-full text-xs sm:text-sm font-medium uppercase tracking-wider border border-gold/45 text-white text-center hover:bg-gold/10 transition-colors">
+            Quick Estimate
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= SERVICES SECTION ================= -->
-  <section id="services" class="py-20 lg:py-28 bg-charcoal border-t border-white/10">
+  <!-- Services Section -->
+  <section id="services" class="py-20 lg:py-28 bg-surface border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Heading -->
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-[11px] tracking-[0.28em] uppercase text-gold font-medium">What We Do</span>
-        <h2 class="font-editorial text-4xl sm:text-5xl text-white font-semibold mt-3">
-          Signature Interior Services
-        </h2>
-        <div class="w-20 h-px bg-gold mx-auto mt-5 mb-5"></div>
-        <p class="text-neutral-400 text-sm sm:text-base font-light">
-          Thoughtfully engineered interiors tailored for homes, villas, offices, and showrooms.
-        </p>
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.28em] text-gold font-medium">What We Offer</span>
+        <h2 class="font-serif-luxury text-4xl sm:text-5xl font-bold text-white mt-2">Our Signature Services</h2>
+        <div class="w-16 h-px bg-gold mx-auto mt-4"></div>
       </div>
 
-      <!-- 6 Services Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        <!-- Service 1: Reception Desks -->
-        <div class="luxury-card rounded-2xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path d="M4 21V9a2 2 0 012-2h12a2 2 0 012 2v12M2 21h20M9 11h6v4H9v-4z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-editorial text-2xl text-white font-semibold mb-2.5">Reception Desks</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed font-light">
-              Statement welcome counters, fluted front panels, marble-finish tops, and concealed LED backlighting for modern offices and clinics.
-            </p>
-          </div>
-          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-xs uppercase tracking-wider font-medium hover:gap-3 transition-all">
-            Enquire Now <span>&rarr;</span>
-          </a>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 hover:border-gold/45 transition-colors">
+          <h3 class="font-serif-luxury text-2xl font-semibold text-gold mb-2">Reception Desks</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Custom welcome counters with fluted panels, marble-finish tops, and concealed LED backlighting for modern offices and clinics.</p>
         </div>
-
-        <!-- Service 2: Aluminum Partitions -->
-        <div class="luxury-card rounded-2xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path d="M3 4h18v16H3V4zM12 4v16M3 12h18" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-editorial text-2xl text-white font-semibold mb-2.5">Aluminum Partitions</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed font-light">
-              Slim-profile anodized aluminum frames paired with clear, frosted, or fluted toughened glass for refined commercial cabins and dividers.
-            </p>
-          </div>
-          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-xs uppercase tracking-wider font-medium hover:gap-3 transition-all">
-            Enquire Now <span>&rarr;</span>
-          </a>
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 hover:border-gold/45 transition-colors">
+          <h3 class="font-serif-luxury text-2xl font-semibold text-gold mb-2">Aluminum Partitions</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Slim-profile anodized aluminum frames paired with clear, frosted, or toughened glass for refined commercial cabins.</p>
         </div>
-
-        <!-- Service 3: False Ceiling & Profile Lighting -->
-        <div class="luxury-card rounded-2xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-editorial text-2xl text-white font-semibold mb-2.5">False Ceiling & Profile Lighting</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed font-light">
-              Multi-level gypsum ceilings engineered with warm ambient cove strips, magnetic track lights, and seamless linear LED profiles.
-            </p>
-          </div>
-          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-xs uppercase tracking-wider font-medium hover:gap-3 transition-all">
-            Enquire Now <span>&rarr;</span>
-          </a>
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 hover:border-gold/45 transition-colors">
+          <h3 class="font-serif-luxury text-2xl font-semibold text-gold mb-2">False Ceiling &amp; Profile Lighting</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Layered gypsum ceilings with warm cove lighting, magnetic tracks, and seamless linear LED profile integration.</p>
         </div>
-
-        <!-- Service 4: Wallpaper Installations -->
-        <div class="luxury-card rounded-2xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path d="M4 4h16v16H4V4zm4 4l8 8m0-8l-8 8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-editorial text-2xl text-white font-semibold mb-2.5">Wallpaper Installations</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed font-light">
-              Imported textured wallpapers, metallic foil patterns, and bespoke 3D feature wall murals installed with bubble-free precision.
-            </p>
-          </div>
-          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-xs uppercase tracking-wider font-medium hover:gap-3 transition-all">
-            Enquire Now <span>&rarr;</span>
-          </a>
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 hover:border-gold/45 transition-colors">
+          <h3 class="font-serif-luxury text-2xl font-semibold text-gold mb-2">Wallpaper Installations</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Textured designer wallpapers, metallic accents, and bespoke 3D feature murals installed with seamless finishing.</p>
         </div>
-
-        <!-- Service 5: TV Units -->
-        <div class="luxury-card rounded-2xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <rect x="2" y="4" width="20" height="14" rx="2"/>
-                <path d="M8 21h8M12 18v3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 class="font-editorial text-2xl text-white font-semibold mb-2.5">TV Units</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed font-light">
-              Floating media consoles, WPC fluted louver backdrops, marble-look UV sheets, and concealed wiring built as living room centerpieces.
-            </p>
-          </div>
-          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-xs uppercase tracking-wider font-medium hover:gap-3 transition-all">
-            Enquire Now <span>&rarr;</span>
-          </a>
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 hover:border-gold/45 transition-colors">
+          <h3 class="font-serif-luxury text-2xl font-semibold text-gold mb-2">TV Units</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Floating media consoles, WPC louver backdrops, UV marble sheets, and hidden cable management built as focal points.</p>
         </div>
-
-        <!-- Service 6: Modular Kitchens & Wardrobes -->
-        <div class="luxury-card rounded-2xl p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-editorial text-2xl text-white font-semibold mb-2.5">Modular Kitchens & Wardrobes</h3>
-            <p class="text-neutral-400 text-sm leading-relaxed font-light">
-              Ergonomic acrylic and laminate modular kitchens, soft-close hardware, and floor-to-ceiling sliding or hinged wardrobes.
-            </p>
-          </div>
-          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-xs uppercase tracking-wider font-medium hover:gap-3 transition-all">
-            Enquire Now <span>&rarr;</span>
-          </a>
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-7 hover:border-gold/45 transition-colors">
+          <h3 class="font-serif-luxury text-2xl font-semibold text-gold mb-2">Modular Kitchens &amp; Wardrobes</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Ergonomic acrylic and laminate modular kitchens, soft-close hardware, and floor-to-ceiling custom wardrobes.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= QUICK ESTIMATE CALCULATOR ================= -->
-  <section id="estimator" class="py-20 lg:py-28 bg-obsidian border-y border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Heading -->
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-[11px] tracking-[0.28em] uppercase text-gold font-medium">Instant Budget Guide</span>
-        <h2 class="font-editorial text-4xl sm:text-5xl text-white font-semibold mt-3">
-          Quick Estimate Calculator
-        </h2>
-        <div class="w-20 h-px bg-gold mx-auto mt-5 mb-5"></div>
-        <p class="text-neutral-400 text-sm sm:text-base font-light">
-          Adjust your area and select a package tier to get an instant approximate budget in Indian Rupees.
-        </p>
+  <!-- Quick Estimate Calculator -->
+  <section id="calculator" class="py-20 lg:py-28 bg-obsidian border-t border-white/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.28em] text-gold font-medium">Instant Budget Guide</span>
+        <h2 class="font-serif-luxury text-4xl sm:text-5xl font-bold text-white mt-2">Quick Estimate Calculator</h2>
+        <div class="w-16 h-px bg-gold mx-auto mt-4"></div>
       </div>
 
-      <div class="bg-charcoal border border-gold/25 rounded-3xl p-6 sm:p-10 shadow-2xl">
-        <!-- Area Input & Slider -->
-        <div class="mb-9">
+      <div class="bg-surface border border-gold/25 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <!-- Area Input + Slider -->
+        <div class="mb-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <label for="areaRange" class="text-sm font-medium text-neutral-200 tracking-wide">
-              1. Enter Approximate Area (sq.ft)
-            </label>
+            <label for="areaInput" class="text-sm font-medium text-zinc-200">1. Approximate Area (sq.ft)</label>
+            <div class="flex items-center gap-2">
+              <input
+                id="areaInput"
+                type="number"
+                min="100"
+                max="5000"
+                value="1000"
+                class="w-28 bg-obsidian border border-gold/50 rounded-xl px-3 py-2 text-right text-gold font-semibold focus:outline-none focus:border-gold"
+              />
+              <span class="text-xs uppercase tracking-wider text-zinc-400">sq.ft</span>
+            </div>
+          </div>
+          <input id="areaSlider" type="range" min="100" max="5000" step="50" value="1000" class="w-full" />
+          <div class="flex justify-between text-[11px] text-zinc-500 mt-2">
+            <span>100</span>
+            <span>1,000</span>
+            <span>2,500</span>
+            <span>5,000 sq.ft</span>
+          </div>
+        </div>
+
+        <!-- Package Buttons -->
+        <div class="mb-8">
+          <span class="block text-sm font-medium text-zinc-200 mb-4">2. Select Package Tier</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button type="button" data-name="Standard" data-min="350" data-max="450" class="package-btn active text-left p-5 rounded-2xl border border-white/15 bg-obsidian hover:border-gold/60 transition-all cursor-pointer">
+              <span class="font-serif-luxury text-2xl font-bold text-white block">Standard</span>
+              <span class="text-sm font-semibold text-gold block mt-1">₹350 – ₹450 / sq.ft</span>
+              <span class="text-xs text-zinc-400 block mt-2">Clean finishes &amp; reliable hardware.</span>
+            </button>
+            <button type="button" data-name="Premium" data-min="700" data-max="900" class="package-btn text-left p-5 rounded-2xl border border-white/15 bg-obsidian hover:border-gold/60 transition-all cursor-pointer">
+              <span class="font-serif-luxury text-2xl font-bold text-white block">Premium</span>
+              <span class="text-sm font-semibold text-gold block mt-1">₹700 – ₹900 / sq.ft</span>
+              <span class="text-xs text-zinc-400 block mt-2">Upgraded laminates &amp; profile lights.</span>
+            </button>
+            <button type="button" data-name="Luxury" data-min="1200" data-max="1600" class="package-btn text-left p-5 rounded-2xl border border-white/15 bg-obsidian hover:border-gold/60 transition-all cursor-pointer">
+              <span class="font-serif-luxury text-2xl font-bold text-white block">Luxury</span>
+              <span class="text-sm font-semibold text-gold block mt-1">₹1,200 – ₹1,600 / sq.ft</span>
+              <span class="text-xs text-zinc-400 block mt-2">Bespoke veneers, acrylics &amp; fittings.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Output & WhatsApp Button -->
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-medium">Estimated Budget Range</span>
+            <div id="estimateTotal" class="font-serif-luxury text-3xl sm:text-4xl font-bold text-white mt-1">
+              ₹3,50,000 – ₹4,50,000
+            </div>
+            <p id="estimateMeta" class="text-xs text-zinc-400 mt-1">
+              1,000 sq.ft &bull; Standard (₹350 – ₹450 / sq.ft)
+            </p>
+          </div>
+
+          <button id="calcWhatsAppBtn" type="button" class="w-full md:w-auto px-7 py-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-colors cursor-pointer shrink-0">
+            Send Estimate on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Gallery -->
+  <section id="portfolio" class="py-20 lg:py-28 bg-surface border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.28em] text-gold font-medium">Selected Works</span>
+        <h2 class="font-serif-luxury text-4xl sm:text-5xl font-bold text-white mt-2">Our Portfolio</h2>
+        <div class="w-16 h-px bg-gold mx-auto mt-4"></div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12">
+        <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-wider border border-white/15 text-zinc-200 hover:border-gold transition-all cursor-pointer">All</button>
+        <button type="button" data-filter="living" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider border border-white/15 text-zinc-200 hover:border-gold transition-all cursor-pointer">Living</button>
+        <button type="button" data-filter="commercial" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider border border-white/15 text-zinc-200 hover:border-gold transition-all cursor-pointer">Commercial</button>
+        <button type="button" data-filter="ceilings" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider border border-white/15 text-zinc-200 hover:border-gold transition-all cursor-pointer">Ceilings</button>
+        <button type="button" data-filter="kitchen" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider border border-white/15 text-zinc-200 hover:border-gold transition-all cursor-pointer">Kitchen</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="portfolio-card bg-obsidian border border-white/10 rounded-2xl overflow-hidden" data-category="living">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/17171a/d4af37?text=Living+Room'" alt="Living Room" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold">Living</span>
+            <h3 class="font-serif-luxury text-2xl font-semibold text-white mt-1">Modern Living Suite</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-card bg-obsidian border border-white/10 rounded-2xl overflow-hidden" data-category="commercial">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/17171a/d4af37?text=Office+Partition'" alt="Commercial Office" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold">Commercial</span>
+            <h3 class="font-serif-luxury text-2xl font-semibold text-white mt-1">Executive Glass Cabin</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-card bg-obsidian border border-white/10 rounded-2xl overflow-hidden" data-category="ceilings">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/17171a/d4af37?text=False+Ceiling'" alt="False Ceiling" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold">Ceilings</span>
+            <h3 class="font-serif-luxury text-2xl font-semibold text-white mt-1">Cove &amp; Profile Ceiling</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-card bg-obsidian border border-white/10 rounded-2xl overflow-hidden" data-category="kitchen">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x500/17171a/d4af37?text=Modular+Kitchen'" alt="Modular Kitchen" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <span class="text-[11px] uppercase tracking-widest text-gold">Kitchen</span>
+            <h3 class="font-serif-luxury text-2xl font-semibold text-white mt-1">Acrylic Modular Kitchen</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-card bg-obsidian border border-white/10 rounded-2x
