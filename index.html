@@ -1,0 +1,927 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahasra Interiors | Luxury Residential & Commercial Interiors in Dindigul</title>
+  <meta name="description" content="Sahasra Interiors - Premium interior designers in Dindigul, Tamil Nadu. Specializing in false ceilings, modular TV units, aluminum & glass partitions, office interiors, wallpapers, and luxury finishing." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111111',
+            charcoal: '#1a1a1a',
+            graphite: '#242424',
+            gold: {
+              DEFAULT: '#d4af37',
+              light: '#e6c86e',
+              dark: '#a98720',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #111111;
+      color: #f5f5f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Subtle luxury grid pattern for accents */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3e2a2 0%, #d4af37 50%, #a98720 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #b89225 100%);
+      color: #111111;
+      transition: all 0.3s ease;
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #e6c86e 0%, #d4af37 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.35);
+    }
+
+    .glass-nav {
+      background: rgba(17, 17, 17, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .service-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.35s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #2b2b2b;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #d4af37;
+      cursor: pointer;
+      border: 3px solid #111111;
+      box-shadow: 0 0 0 2px #d4af37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- ================= STICKY NAVIGATION BAR ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg border border-gold/60 bg-charcoal flex items-center justify-center group-hover:bg-gold transition-colors duration-300">
+            <svg class="w-6 h-6 text-gold group-hover:text-obsidian transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3L3 9v12h18V9l-9-6z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 21V12h6v9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-lg sm:text-xl tracking-wider font-semibold text-white block leading-none">SAHASRA</span>
+            <span class="text-[10px] tracking-[0.28em] text-gold uppercase font-medium block mt-1">Interiors</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+          <a href="#home" class="hover:text-gold transition-colors">Home</a>
+          <a href="#services" class="hover:text-gold transition-colors">Services</a>
+          <a href="#projects" class="hover:text-gold transition-colors">Projects</a>
+          <a href="#estimator" class="hover:text-gold transition-colors">Estimator</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- CTA Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 gold-btn px-5 py-2.5 rounded-full text-sm font-semibold">
+            Get Free Quote
+          </a>
+          <button id="mobileMenuBtn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg border border-white/10 text-neutral-200 hover:text-gold hover:border-gold/40">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-charcoal border-t border-white/10 px-4 pt-3 pb-6 space-y-3">
+      <a href="#home" class="block py-2 text-neutral-200 hover:text-gold border-b border-white/5">Home</a>
+      <a href="#services" class="block py-2 text-neutral-200 hover:text-gold border-b border-white/5">Services</a>
+      <a href="#projects" class="block py-2 text-neutral-200 hover:text-gold border-b border-white/5">Projects</a>
+      <a href="#estimator" class="block py-2 text-neutral-200 hover:text-gold border-b border-white/5">Estimator</a>
+      <a href="#contact" class="block py-2 text-neutral-200 hover:text-gold">Contact</a>
+      <a href="#contact" class="mt-3 block text-center gold-btn py-3 rounded-full text-sm font-semibold">Get Free Quote</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <!-- Background Image with Dark Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80"
+        onerror="this.style.display='none'"
+        alt="Luxury modern dark living room interior"
+        class="w-full h-full object-cover object-center opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs tracking-[0.2em] uppercase font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          Dindigul &bull; Tamil Nadu
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-semibold text-white leading-[1.1] tracking-tight mb-6">
+          Transforming Spaces into
+          <span class="gold-gradient-text italic block sm:inline">Timeless Luxury</span>
+        </h1>
+
+        <!-- Subtext -->
+        <p class="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-10 font-light">
+          Sahasra Interiors crafts bespoke residential and commercial interiors across Dindigul and Tamil Nadu. From architectural false ceilings and modular TV units to executive office partitions, we blend craftsmanship with modern elegance.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#services" class="gold-btn px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-center inline-flex items-center justify-center gap-2">
+            Explore Services
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="#estimator" class="px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-center border border-gold/50 text-white hover:bg-gold/10 transition-colors inline-flex items-center justify-center gap-2">
+            Estimate Your Cost
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE US / STATS STRIP ================= -->
+  <section class="relative z-20 bg-charcoal border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Stat 1 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-white font-semibold">On-Time Delivery</h3>
+            <p class="text-sm text-neutral-400 mt-1">Committed project schedules with dedicated site supervision.</p>
+          </div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-white font-semibold">Transparent Quotations</h3>
+            <p class="text-sm text-neutral-400 mt-1">Itemized, honest pricing with zero hidden costs.</p>
+          </div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-white font-semibold">Custom 3D Floor Plans</h3>
+            <p class="text-sm text-neutral-400 mt-1">Visualize every detail before execution begins.</p>
+          </div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg text-white font-semibold">Quality Materials</h3>
+            <p class="text-sm text-neutral-400 mt-1">Branded hardware, premium laminates & lasting finishes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES SECTION ================= -->
+  <section id="services" class="py-20 lg:py-28 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs tracking-[0.25em] uppercase text-gold font-semibold">Our Expertise</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-semibold mt-3">
+          Signature Interior Services
+        </h2>
+        <div class="w-20 h-0.5 bg-gold mx-auto mt-5 mb-5"></div>
+        <p class="text-neutral-400 text-sm sm:text-base">
+          Tailored solutions for modern homes, villas, offices, and commercial spaces in Dindigul & nearby regions.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Service 1 -->
+        <div class="service-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">False Ceiling & Profile Lighting</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Designer gypsum & POP false ceilings integrated with warm cove strips, magnetic tracks, and sleek architectural LED profile lights.
+            </p>
+          </div>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-sm font-medium hover:gap-3 transition-all">
+            Request Quote <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                <rect x="2" y="4" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 18v3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">Modular TV Units & Wall Panels</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Floating media consoles, fluted WPC louver panels, marble-finish laminates, and concealed wiring crafted for focal living room walls.
+            </p>
+          </div>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-sm font-medium hover:gap-3 transition-all">
+            Request Quote <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                <path d="M3 4h18v16H3V4zM12 4v16M3 12h18" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">Aluminum & Glass Partitions</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Slim-profile toughened glass partitions, frosted office cabins, and sleek sliding systems ideal for commercial spaces & modern homes.
+            </p>
+          </div>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-sm font-medium hover:gap-3 transition-all">
+            Request Quote <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                <path d="M4 21V9a2 2 0 012-2h12a2 2 0 012 2v12M2 21h20M9 11h6v4H9v-4z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">Custom Reception Desks & Office Interiors</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Statement reception counters, ergonomic workstations, executive cabins, and branded wall accents built for productivity and prestige.
+            </p>
+          </div>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-sm font-medium hover:gap-3 transition-all">
+            Request Quote <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                <path d="M4 4h16v16H4V4zm4 4l8 8m0-8l-8 8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">Premium Wallpaper Installations</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Imported textured wallpapers, 3D accent murals, and metallic luxury patterns installed seamlessly with bubble-free precision.
+            </p>
+          </div>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-sm font-medium hover:gap-3 transition-all">
+            Request Quote <span>&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">Full Painting & Finishing Works</h3>
+            <p class="text-neutral-400 text-sm leading-relaxed">
+              Royale luxury emulsions, Italian texture finishes, wood polishing, putty smoothing, and exterior/interior protective coatings.
+            </p>
+          </div>
+          <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-gold text-sm font-medium hover:gap-3 transition-all">
+            Request Quote <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE QUICK ESTIMATE CALCULATOR ================= -->
+  <section id="estimator" class="py-20 lg:py-28 bg-charcoal border-y border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs tracking-[0.25em] uppercase text-gold font-semibold">Instant Budget Guide</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-semibold mt-3">
+          Quick Estimate Calculator
+        </h2>
+        <div class="w-20 h-0.5 bg-gold mx-auto mt-5 mb-5"></div>
+        <p class="text-neutral-400 text-sm sm:text-base">
+          Get an instant approximate investment range for your interior project in INR.
+        </p>
+      </div>
+
+      <div class="bg-obsidian border border-gold/25 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Space Type -->
+            <div>
+              <label for="spaceType" class="block text-sm font-medium text-neutral-300 mb-2">1. Select Space Type</label>
+              <select id="spaceType" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold transition-colors">
+                <option value="living">Living Room (TV Unit, Ceiling & Wall Finish)</option>
+                <option value="bedroom">Bedroom (Wardrobe, Ceiling & Lighting)</option>
+                <option value="office">Office / Commercial Space (Partitions & Desks)</option>
+                <option value="fullhome" selected>Full Home Interiors (Turnkey Package)</option>
+              </select>
+            </div>
+
+            <!-- Area in Sq.Ft -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="areaRange" class="text-sm font-medium text-neutral-300">2. Approximate Area (sq.ft)</label>
+                <div class="flex items-center gap-2">
+                  <input id="areaInput" type="number" min="100" max="5000" value="1000" class="w-24 bg-charcoal border border-gold/40 rounded-lg px-3 py-1.5 text-right text-gold font-semibold focus:outline-none focus:border-gold" />
+                  <span class="text-xs text-neutral-400">sq.ft</span>
+                </div>
+              </div>
+              <input id="areaRange" type="range" min="100" max="5000" step="50" value="1000" class="w-full" />
+              <div class="flex justify-between text-[11px] text-neutral-500 mt-1.5">
+                <span>100 sq.ft</span>
+                <span>2,500 sq.ft</span>
+                <span>5,000 sq.ft</span>
+              </div>
+            </div>
+
+            <!-- Finish Tier -->
+            <div>
+              <label class="block text-sm font-medium text-neutral-300 mb-3">3. Select Finish Tier</label>
+              <div class="grid grid-cols-3 gap-3" id="tierButtons">
+                <button type="button" data-tier="standard" class="tier-btn py-3 px-2 rounded-xl border border-white/15 bg-charcoal text-neutral-300 text-xs sm:text-sm font-medium hover:border-gold/50 transition-all">
+                  Standard
+                  <span class="block text-[10px] text-neutral-500 mt-0.5 font-normal">Clean & Durable</span>
+                </button>
+                <button type="button" data-tier="premium" class="tier-btn active-tier py-3 px-2 rounded-xl border border-gold bg-gold/15 text-gold text-xs sm:text-sm font-semibold transition-all">
+                  Premium
+                  <span class="block text-[10px] text-gold/80 mt-0.5 font-normal">Most Popular</span>
+                </button>
+                <button type="button" data-tier="luxury" class="tier-btn py-3 px-2 rounded-xl border border-white/15 bg-charcoal text-neutral-300 text-xs sm:text-sm font-medium hover:border-gold/50 transition-all">
+                  Luxury
+                  <span class="block text-[10px] text-neutral-500 mt-0.5 font-normal">Bespoke Finish</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimate Result Panel -->
+          <div class="lg:col-span-5 bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-8 text-center">
+            <span class="text-xs tracking-[0.2em] uppercase text-gold font-semibold">Estimated Cost Range</span>
+            <div id="estimateOutput" class="font-serif text-3xl sm:text-4xl text-white font-bold mt-4 mb-2 leading-tight">
+              ₹10.5L – ₹13.2L
+            </div>
+            <p id="estimateSubtext" class="text-xs text-neutral-400 mb-6">
+              Approx. ₹1,050 – ₹1,320 per sq.ft &bull; Full Home (Premium)
+            </p>
+
+            <button id="bookEstimateBtn" type="button" class="w-full gold-btn py-3.5 px-6 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+              Book Site Visit with this Estimate
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </button>
+            <p class="text-[11px] text-neutral-500 mt-4 leading-relaxed">
+              *Indicative estimate only. Final quotation is provided after free site measurement & material selection in Dindigul.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO / RECENT WORKS GALLERY ================= -->
+  <section id="projects" class="py-20 lg:py-28 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs tracking-[0.25em] uppercase text-gold font-semibold">Our Portfolio</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-semibold mt-3">
+          Recent Crafted Works
+        </h2>
+        <div class="w-20 h-0.5 bg-gold mx-auto mt-5 mb-5"></div>
+        <p class="text-neutral-400 text-sm sm:text-base">
+          Explore our curated showcase of residential, commercial, and lighting transformations.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12" id="portfolioFilters">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gold text-obsidian transition-all">
+          All Projects
+        </button>
+        <button data-filter="residential" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-white/15 text-neutral-300 hover:border-gold hover:text-gold transition-all">
+          Residential
+        </button>
+        <button data-filter="commercial" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-white/15 text-neutral-300 hover:border-gold hover:text-gold transition-all">
+          Commercial
+        </button>
+        <button data-filter="lighting" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-white/15 text-neutral-300 hover:border-gold hover:text-gold transition-all">
+          Lighting & Ceiling
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="portfolioGrid">
+        <!-- Project 1 -->
+        <div class="project-card group rounded-2xl overflow-hidden bg-charcoal border border-white/10" data-category="residential">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x600/1a1a1a/d4af37?text=Modern+Living+Room'"
+              alt="Modern Living Room - Dindigul"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-[11px] font-medium backdrop-blur-sm">Residential</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg text-white font-semibold group-hover:text-gold transition-colors">Modern Living Room – Dindigul</h3>
+            <p class="text-xs text-neutral-400 mt-1.5">Warm neutral palette, fluted wall panels & ambient recessed lighting.</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card group rounded-2xl overflow-hidden bg-charcoal border border-white/10" data-category="commercial">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x600/1a1a1a/d4af37?text=Executive+Office+Partition'"
+              alt="Executive Office Partition"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-[11px] font-medium backdrop-blur-sm">Commercial</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg text-white font-semibold group-hover:text-gold transition-colors">Executive Office Partition</h3>
+            <p class="text-xs text-neutral-400 mt-1.5">Slim black-anodized aluminum & toughened glass cabin layout.</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card group rounded-2xl overflow-hidden bg-charcoal border border-white/10" data-category="lighting">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x600/1a1a1a/d4af37?text=Cove+%26+Profile+Ceiling'"
+              alt="Cove & Profile False Ceiling"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-[11px] font-medium backdrop-blur-sm">Lighting & Ceiling</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg text-white font-semibold group-hover:text-gold transition-colors">Cove & Profile False Ceiling</h3>
+            <p class="text-xs text-neutral-400 mt-1.5">Multi-level gypsum ceiling with seamless warm LED profile strips.</p>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card group rounded-2xl overflow-hidden bg-charcoal border border-white/10" data-category="residential">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x600/1a1a1a/d4af37?text=Custom+TV+Unit'"
+              alt="Custom TV Unit"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-[11px] font-medium backdrop-blur-sm">Residential</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg text-white font-semibold group-hover:text-gold transition-colors">Custom TV Unit & Louver Wall</h3>
+            <p class="text-xs text-neutral-400 mt-1.5">Floating console with marble-finish back panel and concealed wiring.</p>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card group rounded-2xl overflow-hidden bg-charcoal border border-white/10" data-category="commercial">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x600/1a1a1a/d4af37?text=Reception+Desk'"
+              alt="Bespoke Reception Desk"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-[11px] font-medium backdrop-blur-sm">Commercial</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg text-white font-semibold group-hover:text-gold transition-colors">Bespoke Reception Counter</h3>
+            <p class="text-xs text-neutral-400 mt-1.5">Luxury commercial welcome desk with backlit gold trim accents.</p>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card group rounded-2xl overflow-hidden bg-charcoal border border-white/10" data-category="lighting">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/900x600/1a1a1a/d4af37?text=Luxury+Wallpaper+Finish'"
+              alt="Ambient Bedroom Lighting"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 border border-gold/40 text-gold text-[11px] font-medium backdrop-blur-sm">Lighting & Ceiling</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg text-white font-semibold group-hover:text-gold transition-colors">Ambient Bedroom & Wallpaper</h3>
+            <p class="text-xs text-neutral-400 mt-1.5">Textured feature wall paired with warm pendant & cove lighting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT & INQUIRY SECTION ================= -->
+  <section id="contact" class="py-20 lg:py-28 bg-charcoal border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Contact Info -->
+        <div class="lg:col-span-5">
+          <span class="text-xs tracking-[0.25em] uppercase text-gold font-semibold">Start Your Project</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-white font-semibold mt-3 leading-tight">
+            Let's Design Your Dream Space
+          </h2>
+          <div class="w-16 h-0.5 bg-gold mt-5 mb-6"></div>
+          <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-8">
+            Book a free site consultation in Dindigul or anywhere across Tamil Nadu. Share your requirements and our design team will prepare a custom quotation.
+          </p>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-white font-medium text-sm">Service Location</h4>
+                <p class="text-neutral-400 text-sm mt-0.5">Dindigul, Tamil Nadu, India</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-white font-medium text-sm">Call / WhatsApp Consultation</h4>
+                <p class="text-neutral-400 text-sm mt-0.5">Mon – Sat: 9:30 AM – 8:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inquiry Form -->
+        <div class="lg:col-span-7 bg-obsidian border border-gold/20 rounded-3xl p-6 sm:p-10">
+          <form id="inquiryForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="clientName" class="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-2">Your Name *</label>
+                <input id="clientName" type="text" required placeholder="e.g., Karthik Raja" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label for="clientPhone" class="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-2">Phone Number *</label>
+                <input id="clientPhone" type="tel" required placeholder="+91 98765 43210" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="serviceNeeded" class="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-2">Service Needed</label>
+                <select id="serviceNeeded" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold">
+                  <option>Full Home Interiors</option>
+                  <option>False Ceiling & Profile Lighting</option>
+                  <option>Modular TV Units & Wall Panels</option>
+                  <option>Aluminum & Glass Partitions</option>
+                  <option>Office Interiors & Reception Desk</option>
+                  <option>Premium Wallpaper Installations</option>
+                  <option>Full Painting & Finishing Works</option>
+                </select>
+              </div>
+              <div>
+                <label for="projectArea" class="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-2">Approx. Area (sq.ft)</label>
+                <input id="projectArea" type="text" placeholder="e.g., 1200 sq.ft" class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div>
+              <label for="clientMessage" class="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-2">Project Details / Message</label>
+              <textarea id="clientMessage" rows="4" placeholder="Tell us about your space, timeline, or preferred style..." class="w-full bg-charcoal border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="flex-1 gold-btn py-3.5 px-6 rounded-full text-sm font-semibold">
+                Submit Inquiry
+              </button>
+              <a id="whatsappDirectBtn" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-6 rounded-full text-sm font-semibold border border-emerald-500/60 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500 hover:text-obsidian transition-all inline-flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                Send via WhatsApp
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-obsidian border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <span class="font-serif text-xl tracking-wider font-semibold text-white">SAHASRA <span class="text-gold">INTERIORS</span></span>
+          <p class="text-xs text-neutral-400 mt-1">Bespoke Residential & Commercial Interiors &bull; Dindigul, Tamil Nadu</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-xs text-neutral-400">
+          <a href="#home" class="hover:text-gold transition-colors">Home</a>
+          <a href="#services" class="hover:text-gold transition-colors">Services</a>
+          <a href="#projects" class="hover:text-gold transition-colors">Projects</a>
+          <a href="#estimator" class="hover:text-gold transition-colors">Estimator</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="border-t border-white/5 mt-8 pt-6 text-center text-[11px] text-neutral-500">
+        &copy; <span id="currentYear"></span> Sahasra Interiors. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 max-w-sm bg-charcoal border border-gold/50 rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <div>
+        <h5 class="text-sm font-semibold text-white">Inquiry Received!</h5>
+        <p class="text-xs text-neutral-300 mt-1">Thank you for contacting Sahasra Interiors. You can also tap "Send via WhatsApp" for instant response.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Set current year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ================= QUICK ESTIMATE CALCULATOR =================
+    const spaceTypeEl = document.getElementById('spaceType');
+    const areaRangeEl = document.getElementById('areaRange');
+    const areaInputEl = document.getElementById('areaInput');
+    const tierBtns = document.querySelectorAll('.tier-btn');
+    const estimateOutputEl = document.getElementById('estimateOutput');
+    const estimateSubtextEl = document.getElementById('estimateSubtext');
+    const bookEstimateBtn = document.getElementById('bookEstimateBtn');
+
+    let selectedTier = 'premium';
+
+    // Rate per sq.ft in INR [min, max]
+    const rates = {
+      living:   { standard: [650, 850],   premium: [950, 1250],  luxury: [1350, 1750] },
+      bedroom:  { standard: [700, 900],   premium: [1000, 1300], luxury: [1400, 1800] },
+      office:   { standard: [600, 800],   premium: [900, 1200],  luxury: [1300, 1700] },
+      fullhome: { standard: [750, 950],   premium: [1050, 1320], luxury: [1500, 1950] }
+    };
+
+    const spaceLabels = {
+      living: 'Living Room',
+      bedroom: 'Bedroom',
+      office: 'Office Space',
+      fullhome: 'Full Home'
+    };
+
+    function formatINR(amount) {
+      if (amount >= 100000) {
+        return '₹' + (amount / 100000).toFixed(1) + 'L';
+      }
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    function calculateEstimate() {
+      const space = spaceTypeEl.value;
+      const area = Math.max(100, Math.min(5000, parseInt(areaInputEl.value, 10) || 1000));
+      const [minRate, maxRate] = rates[space][selectedTier];
+      const minTotal = area * minRate;
+      const maxTotal = area * maxRate;
+
+      const rangeText = `${formatINR(minTotal)} – ${formatINR(maxTotal)}`;
+      const tierLabel = selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1);
+
+      estimateOutputEl.textContent = rangeText;
+      estimateSubtextEl.textContent = `Approx. ₹${minRate.toLocaleString('en-IN')} – ₹${maxRate.toLocaleString('en-IN')} per sq.ft • ${spaceLabels[space]} (${tierLabel})`;
+
+      return { spaceLabel: spaceLabels[space], area, tierLabel, rangeText };
+    }
+
+    // Sync slider and input
+    areaRangeEl.addEventListener('input', () => {
+      areaInputEl.value = areaRangeEl.value;
+      calculateEstimate();
+    });
+    areaInputEl.addEventListener('input', () => {
+      const val = parseInt(areaInputEl.value, 10);
+      if (!isNaN(val)) {
+        areaRangeEl.value = Math.max(100, Math.min(5000, val));
+        calculateEstimate();
+      }
+    });
+    spaceTypeEl.addEventListener('change', calculateEstimate);
+
+    tierBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedTier = btn.dataset.tier;
+        tierBtns.forEach(b => {
+          b.className = 'tier-btn py-3 px-2 rounded-xl border border-white/15 bg-charcoal text-neutral-300 text-xs sm:text-sm font-medium hover:border-gold/50 transition-all';
+          b.querySelector('span').className = 'block text-[10px] text-neutral-500 mt-0.5 font-normal';
+        });
+        btn.className = 'tier-btn active-tier py-3 px-2 rounded-xl border border-gold bg-gold/15 text-gold text-xs sm:text-sm font-semibold transition-all';
+        btn.querySelector('span').className = 'block text-[10px] text-gold/80 mt-0.5 font-normal';
+        calculateEstimate();
+      });
+    });
+
+    // Book Site Visit with Estimate
+    bookEstimateBtn.addEventListener('click', () => {
+      const est = calculateEstimate();
+      document.getElementById('projectArea').value = `${est.area} sq.ft`;
+      document.getElementById('clientMessage').value =
+        `Hi Sahasra Interiors, I would like to book a free site visit.\nEstimated Project: ${est.spaceLabel} (${est.tierLabel} Finish)\nArea: ${est.area} sq.ft\nCalculator Range: ${est.rangeText}`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      updateWhatsAppLink();
+    });
+
+    calculateEstimate();
+
+    // ================= PORTFOLIO FILTER TABS =================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-white/15 text-neutral-300 hover:border-gold hover:text-gold transition-all';
+        });
+        btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gold text-obsidian transition-all';
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ================= CONTACT FORM & WHATSAPP INTEGRATION =================
+    const inquiryForm = document.getElementById('inquiryForm');
+    const whatsappDirectBtn = document.getElementById('whatsappDirectBtn');
+    const toast = document.getElementById('toast');
+
+    function updateWhatsAppLink() {
+      const name = document.getElementById('clientName').value.trim() || 'Client';
+      const phone = document.getElementById('clientPhone').value.trim() || 'Not provided';
+      const service = document.getElementById('serviceNeeded').value;
+      const area = document.getElementById('projectArea').value.trim() || 'Not specified';
+      const message = document.getElementById('clientMessage').value.trim() || 'Please share more details.';
+
+      const text = `Hello Sahasra Interiors!%0A` +
+        `Name: ${encodeURIComponent(name)}%0A` +
+        `Phone: ${encodeURIComponent(phone)}%0A` +
+        `Service: ${encodeURIComponent(service)}%0A` +
+        `Area: ${encodeURIComponent(area)}%0A` +
+        `Details: ${encodeURIComponent(message)}`;
+
+      // Replace the number below with Sahasra Interiors' actual WhatsApp number (with 91 prefix)
+      whatsappDirectBtn.href = `https://wa.me/919751967506?text=${text}`;
+    }
+
+    ['clientName', 'clientPhone', 'serviceNeeded', 'projectArea', 'clientMessage'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateWhatsAppLink);
+      document.getElementById(id).addEventListener('change', updateWhatsAppLink);
+    });
+    updateWhatsAppLink();
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      updateWhatsAppLink();
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
+```
