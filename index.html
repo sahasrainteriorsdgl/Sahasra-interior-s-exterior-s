@@ -471,100 +471,106 @@
   </footer>
 
   <a href="javascript:void(0)" class="wa-float" id="floatWaBtn">WhatsApp</a>
+<script>
+  (function () {
+    var WA_NUM = '919751967506';
+    var state = { pkg: 'Standard', min: 350, max: 450, sqft: 1000 };
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const WA_NUMBER = '919751967506';
+    function fmtINR(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
 
-      function openWhatsApp(message) {
-        const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
-        window.open(url, '_blank', 'noopener,noreferrer');
+    function waUrl(text) {
+      return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text);
+    }
+
+    function syncWaLinks() {
+      var estText = document.getElementById('estimateOutput').textContent;
+      var estMsg = 'Hi Sahasra Interiors, Estimate:\n' +
+        'Package: ' + state.pkg + ' (₹' + state.min + '-₹' + state.max + '/sq.ft)\n' +
+        'Area: ' + state.sqft + ' sq.ft\n' +
+        'Range: ' + estText;
+      var genMsg = 'Hi Sahasra Interiors, I would like an interior quote.';
+
+      ['navWaBtn', 'contactWaBtn', 'floatWaBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.setAttribute('href', waUrl(genMsg));
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+
+      var sendBtn = document.getElementById('sendEstimateBtn');
+      if (sendBtn) {
+        sendBtn.onclick = function () {
+          window.location.href = waUrl(estMsg);
+        };
       }
+    }
 
-      // Mobile menu toggle
-      const menuToggle = document.getElementById('menuToggle');
-      const navMenu = document.getElementById('navMenu');
-      menuToggle.addEventListener('click', function () {
-        navMenu.classList.toggle('open');
+    window.calcSelectPkg = function (btn, pkg, minR, maxR) {
+      document.querySelectorAll('.pkg-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      state.pkg = pkg;
+      state.min = minR;
+      state.max = maxR;
+      window.calcUpdateSqft(state.sqft);
+    };
+
+    window.calcUpdateSqft = function (val) {
+      var sqft = Math.max(100, parseInt(val, 10) || 100);
+      state.sqft = sqft;
+      var rangeEl = document.getElementById('sqftRange');
+      var inputEl = document.getElementById('sqftInput');
+      if (rangeEl) rangeEl.value = Math.min(5000, sqft);
+      if (inputEl && document.activeElement !== inputEl) inputEl.value = sqft;
+
+      var lbl = document.getElementById('selectedPkgLabel');
+      var out = document.getElementById('estimateOutput');
+      if (lbl) lbl.textContent = state.pkg + ' Package · ' + sqft.toLocaleString('en-IN') + ' sq.ft';
+      if (out) out.textContent = fmtINR(sqft * state.min) + ' – ' + fmtINR(sqft * state.max);
+      syncWaLinks();
+    };
+
+    window.filterPortfolio = function (btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.portfolio-item').forEach(function (item) {
+        var itemCat = item.getAttribute('data-category');
+        item.style.display = (cat === 'all' || itemCat === cat) ? 'block' : 'none';
       });
-      navMenu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          navMenu.classList.remove('open');
-        });
+    };
+
+    var toggle = document.getElementById('menuToggle');
+    var nav = document.getElementById('navMenu');
+    if (toggle && nav) {
+      toggle.onclick = function () { nav.classList.toggle('open'); };
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { nav.classList.remove('open'); });
       });
+    }
 
-      // Calculator state
-      let selectedPkg = 'Standard';
-      let minRate = 350;
-      let maxRate = 450;
+    document.querySelectorAll('.pkg-btn').forEach(function (btn) {
+      btn.onclick = function () {
+        window.calcSelectPkg(
+          btn,
+          btn.getAttribute('data-pkg'),
+          parseInt(btn.getAttribute('data-min'), 10),
+          parseInt(btn.getAttribute('data-max'), 10)
+        );
+      };
+    });
 
-      const sqftRange = document.getElementById('sqftRange');
-      const sqftInput = document.getElementById('sqftInput');
-      const pkgButtons = document.querySelectorAll('.pkg-btn');
-      const selectedPkgLabel = document.getElementById('selectedPkgLabel');
-      const estimateOutput = document.getElementById('estimateOutput');
+    var r = document.getElementById('sqftRange');
+    var inp = document.getElementById('sqftInput');
+    if (r) r.oninput = function () { window.calcUpdateSqft(r.value); };
+    if (inp) inp.oninput = function () { window.calcUpdateSqft(inp.value); };
 
-      function formatINR(num) {
-        return '₹' + Math.round(num).toLocaleString('en-IN');
-      }
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+      btn.onclick = function () { window.filterPortfolio(btn, btn.getAttribute('data-filter')); };
+    });
 
-      function updateEstimate() {
-        const sqft = Math.max(1, parseInt(sqftInput.value, 10) || 0);
-        const minTotal = sqft * minRate;
-        const maxTotal = sqft * maxRate;
-        selectedPkgLabel.textContent = selectedPkg + ' Package · ' + sqft.toLocaleString('en-IN') + ' sq.ft';
-        estimateOutput.textContent = formatINR(minTotal) + ' – ' + formatINR(maxTotal);
-      }
-
-      pkgButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          pkgButtons.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          selectedPkg = btn.getAttribute('data-pkg');
-          minRate = parseInt(btn.getAttribute('data-min'), 10);
-          maxRate = parseInt(btn.getAttribute('data-max'), 10);
-          updateEstimate();
-        });
-      });
-
-      sqftRange.addEventListener('input', function () {
-        sqftInput.value = sqftRange.value;
-        updateEstimate();
-      });
-
-      sqftInput.addEventListener('input', function () {
-        const val = parseInt(sqftInput.value, 10) || 100;
-        if (val >= 100 && val <= 5000) sqftRange.value = val;
-        updateEstimate();
-      });
-
-      // Portfolio filters
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          const filter = btn.getAttribute('data-filter');
-          portfolioItems.forEach(function (item) {
-            const cat = item.getAttribute('data-category');
-            item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
-          });
-        });
-      });
-
-      // WhatsApp buttons
-      document.getElementById('sendEstimateBtn').addEventListener('click', function () {
-        const sqft = Math.max(1, parseInt(sqftInput.value, 10) || 0);
-        const msg = 'Hi Sahasra Interiors, I got an estimate on your website:\n' +
-          'Package: ' + selectedPkg + ' (₹' + minRate + ' - ₹' + maxRate + ' / sq.ft)\n' +
-          'Area: ' + sqft + ' sq.ft\n' +
-          'Estimated Budget: ' + estimateOutput.textContent + '\n' +
-          'Please share more details.';
-        openWhatsApp(msg);
-      });
-
-      const generalMsg = 'Hi Sahasra Interiors, I would like to enquire about interior design services.';
-      document.getElementById('navWaBtn').addEventListener('click', function () { openWhatsApp(generalMsg); });
-      document.getElem
+    window.calcUpdateSqft(1000);
+  })();
+</script>
